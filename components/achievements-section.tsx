@@ -2,7 +2,7 @@
 
 import React from "react"
 import { motion } from "framer-motion"
-import { Trophy, Award, Medal, Star } from "lucide-react"
+import { Trophy, Award, Medal, Star, GraduationCap } from "lucide-react"
 
 const achievements = [
   { title: "1st Runner-Up at Reckon 6.0", description: "National Hackathon - Built an innovative solution", icon: Trophy, color: "text-yellow-500" },
@@ -10,6 +10,8 @@ const achievements = [
   { title: "Finalist at HackX", description: "Manipal University - Top tier competition", icon: Medal, color: "text-purple-400" },
   { title: "Top 4000 Globally", description: "AlgoUniversity Coding Challenge", icon: Star, color: "text-green-400" },
   { title: "2-Star CodeChef Rating", description: "Max Rating: 1500+ (Competitive Programming)", icon: CodeChefIcon, color: "text-orange-400" }, // Custom icon below
+  { title: "Reliance Foundation Scholar", description: "Selected for prestigious scholarship", icon: GraduationCap, color: "text-red-500" },
+  { title: "National Government Scholar", description: "Awarded for outstanding academic performance", icon: GraduationCap, color: "text-indigo-500" },
 ]
 
 // Simple placeholder icon for CodeChef if needed, or use a generic one

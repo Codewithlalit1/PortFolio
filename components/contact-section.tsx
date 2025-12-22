@@ -6,6 +6,8 @@ import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Mail, Phone, Linkedin, Github, Send } from "lucide-react"
+import emailjs from "@emailjs/browser"
+import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -18,7 +20,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
-import { toast } from "sonner" // Assuming sonner is installed as per package.json
+import { toast } from "sonner"
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -31,8 +33,9 @@ const formSchema = z.object({
     message: "Message must be at least 10 characters.",
   }),
 })
-
 export function ContactSection() {
+  const [isLoading, setIsLoading] = useState(false)
+  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -43,10 +46,37 @@ export function ContactSection() {
   })
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // In a real app, integrate EmailJS or API here
-    console.log(values)
-    toast.success("Message sent successfully!")
-    form.reset()
+    setIsLoading(true)
+    
+    // REPLACE THESE WITH YOUR ACTUAL EMAILJS KEYS
+    // Sign up at https://www.emailjs.com/
+    const serviceID = "service_hjg4m8r"
+    const templateID = "template_fdru2zu"
+    const publicKey = "N3Hlv1ZvDMoMq2BFL"
+
+    const templateParams = {
+      name: values.name,
+      email: values.email,
+      message: values.message,
+      to_email: "rachnadevi618@gmail.com", // This is just for the template variable if you use it
+    }
+
+    emailjs
+      .send(serviceID, templateID, templateParams, publicKey)
+      .then(
+        (response) => {
+          console.log("SUCCESS!", response.status, response.text)
+          toast.success("Message sent successfully!")
+          form.reset()
+        },
+        (err) => {
+          console.log("FAILED...", err)
+          toast.error("Failed to send message. Please try again.")
+        }
+      )
+      .finally(() => {
+        setIsLoading(false)
+      })
   }
 
   return (
@@ -137,8 +167,8 @@ export function ContactSection() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full bg-white text-black hover:bg-neutral-200">
-                  Send Message <Send className="w-4 h-4 ml-2" />
+                <Button type="submit" className="w-full bg-white text-black hover:bg-neutral-200" disabled={isLoading}>
+                  {isLoading ? "Sending..." : "Send Message"} <Send className="w-4 h-4 ml-2" />
                 </Button>
               </form>
             </Form>
